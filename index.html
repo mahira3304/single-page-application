@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Single page Application</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <style>
+        *{
+             font-family: "Static";
+             box-sizing: border-box;
+        }
+        body {
+            padding: 20px;
+            background-image: url("https://www.earthday.org/wp-content/uploads/2020/02/Amazon-1-2-1024x574.jpeg");
+            background-size: cover;
+            width: 100%;
+            height: 100vh;
+            }
+        #content{
+            height: 70vh;
+            color: rgb(0, 0, 0);
+           }
+        #navbar{
+            width: 100%;
+            height: 20vh;
+            font-size: 40px;
+            font-weight: bolder;
+
+        }
+        
+    </style>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <div id="navbar">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid ">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon "></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item mx-3">
+                            <a class="nav-link home" href="#" onclick="homepage()">Home</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link about" href="#" onclick="aboutPage()">about</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link fox" href="#" onclick="fox()">Fox</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link dogs" href="#" onclick="dog()">Dogs</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="col-12 text-white" id="content" style=" display: flex;flex-direction: column;gap: 50px;justify-content: center;align-items: center;">
+        <h1 style=" font-size:100px;font-weight:900;">THE ANIMAL CORNER</h1>   
+    </div>
+
+    <script>
+        const content = document.getElementById('content')
+        function homepage(){
+            content.innerHTML = `<h1 style="font-size:100px;font-weight:900;">THE ANIMAL CORNER</h1>`;
+        }
+        function aboutPage(){
+            content.innerHTML = `<div class="container mt-3 text-white">
+                <h1>ANIMALS</h1>    
+                <dl>
+                    <dt>Fox</dt>
+                    <dd>- Foxes are small to medium-sized mammals belonging to the Canidae family, known for their agility, intelligence, and striking appearance. They have a slender body, bushy tail, and pointed ears, with colors ranging from the common reddish-orange to silver, black, or white. Foxes are highly adaptable, living in forests, grasslands, mountains, deserts, and even urban areas. They are primarily nocturnal hunters, feeding on small mammals, birds, insects, and fruits. There are around 37 species of foxes, with the most well-known being the red fox, Arctic fox, fennec fox, gray fox, and kit fox. Each species has unique adaptations to its habitat, such as the Arctic fox’s thick white fur for cold climates or the fennec fox’s large ears to dissipate heat in the desert. Foxes play an important role in ecosystems by controlling rodent populations and maintaining ecological balance.</dd>
+                    <dt>Dog</dt>
+                    <dd>- Dogs are loyal and intelligent animals that have been companions to humans for thousands of years. Belonging to the Canidae family, they come in a wide variety of breeds, sizes, and temperaments, each adapted to different roles such as hunting, herding, guarding, or simply being pets. Dogs are known for their keen senses, especially their sense of smell and hearing, which make them excellent working animals. They are highly social creatures, forming strong bonds with humans and other animals. Beyond companionship, dogs provide emotional support, assist in therapy, and even work in search-and-rescue or law enforcement. Their loyalty, playfulness, and adaptability make them one of the most beloved animals in the world.</dd>
+                </dl>     
+            </div>`;
+        }
+        async function fox(){
+            content.innerHTML = `<div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+                </div>`
+            const req = await fetch(`https://randomfox.ca/floof/`)
+            let data = await req.json()
+            console.log(data)
+
+            let image = data.image
+            content.innerHTML = `<h1 style="font-size:60px;font-weight:900;">FOX</h1><div>
+                <img src="${image}" alt="fox" style="height: 200px;width: 200px;">
+                </div><button type="submit" onclick="fox()" class="btn btn-dark">click</button>`
+        }
+        async function dog(){
+            content.innerHTML = `<div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+                </div>`
+
+        try {
+            const req = await fetch("https://dog.ceo/api/breeds/image/random");
+            const data = await req.json();
+            console.log(data);
+
+            let image = data.message;
+            content.innerHTML = `<h1 style="font-size:60px;font-weight:900;">DOG</h1>
+                <div><img src="${image}" alt="dog" style="height: 200px;width: 200px;"></div>
+                <button type="button" onclick="dog()" class="btn btn-dark">click</button>`
+        } catch (error) {
+            content.innerHTML = `<p style="color:red;">Failed to load dog image. Try again!</p>`
+            console.error(error);
+        }
+    }
+homepage()
+    </script>
+</body>
+</html>
